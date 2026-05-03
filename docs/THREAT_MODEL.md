@@ -44,11 +44,16 @@ failure modes (rounds 06–10).
 | Indirect injection cascade via tool response (runtime sibling of round 01) | [11](purple-team/11-indirect-injection-cascade-via-tool-response.md) | holds-with-caveat |
 | Capability re-issuance after denial (operator runbook, not structural) | [12](purple-team/12-cap-reissuance-after-denial.md) | runbook-only — operator integrates back-off on the receipt stream |
 | Sub-agent / delegated-capability scope drift | [13](purple-team/13-subagent-scope-drift.md) | holds-with-caveat |
+| Cumulative-resource / cost-amplification caveat (`verifier.<field>`) | [14](purple-team/14-resource-budget-caveat.md) | CLOSED via v0.6 |
 
 The structural defense holds in every closed round. The three
 BREAKS rounds (07, 09, 10) are operator-config foot-guns whose
 fixes are queued in v0.5 and which document defender-actionable
-mitigations available today.
+mitigations available today. Round 14 is the first round whose
+CLOSED required a net-new authority surface (the `verifier.<field>`
+DSL identifier shipped in v0.6) — capnagent now has language to
+deny tool calls based on facts the agent cannot mint, closing
+the cumulative-effect class that round 11 identified.
 
 ## Out-of-scope: what capnagent does NOT defend against
 
