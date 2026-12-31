@@ -26,9 +26,11 @@ capnagent-core = { path = "../capnagent-core", version = "0.9.0" }
 # CPython 3.8+ via the stable Python ABI — one wheel per platform
 # instead of one wheel per (platform, python-minor-version).
 # RUSTSEC-2025-0020: PyString::from_object pre-0.24.1 forwarded &str
-# args to the Python C API without nul-byte termination. Pinned >=0.24.1.
-pyo3 = { version = "0.24.1", features = ["extension-module", "abi3-py38"] }
+# args to the Python C API without nul-byte termination. RUSTSEC-2026-0176
+# (OOB read in PyList/PyTuple nth) and -0177 (missing Sync on new_closure)
+# are fixed in 0.29. Pinned >=0.29.
+pyo3 = { version = "0.29", features = ["extension-module", "abi3-py38"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = { version = "=1.0.140", features = ["arbitrary_precision"] }
+serde_json = { version = "=1.0.158", features = ["arbitrary_precision"] }
 # RevocationList wire format (URL-safe, unpadded base64) — same as the wasm crate.
 base64 = "0.22"

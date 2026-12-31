@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security — dependency advisories (Dec 2026)
+
+- `serde_json` `=1.0.140` → `=1.0.158` (RUSTSEC-2026-0649, -0650, -0659). The
+  exact pin stays: `arbitrary_precision` is what keeps the A.1 decimal-bypass
+  closed, and all of its regression tests pass on the new version.
+- `pyo3` 0.24 → 0.29 (RUSTSEC-2026-0176, -0177).
+- `curve25519-dalek` 4.1.3 → 4.1.4 (RUSTSEC-2026-0620), `anyhow` → 1.0.105,
+  `rustix` → 1.1.6, and the yanked `pin-project-lite` 0.2.17 → 0.2.19.
+
 ### Fixed — `@capnagent/core` omitting `ctx.nowMs` no longer panics the WASM
 
 - `Context.nowMs` is documented as defaulting to `Date.now()`, but the default

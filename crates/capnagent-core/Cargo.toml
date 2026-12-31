@@ -27,7 +27,7 @@ serde = { version = "1", features = ["derive"] }
 # fractional source-form and rejects an integer-domain caveat against
 # a float-syntactic arg. See `caveat_dsl.rs::json_to_value` for the
 # precise check.
-serde_json = { version = "=1.0.140", features = ["arbitrary_precision"] }
+serde_json = { version = "=1.0.158", features = ["arbitrary_precision"] }
 base64 = "0.22"
 thiserror = "1"
 subtle = "2"
