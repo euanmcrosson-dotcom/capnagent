@@ -36,6 +36,7 @@ fn ctx_with(caller: &str, tool: &str, args: serde_json::Value) -> Context {
         tool: tool.into(),
         args,
         env: HashMap::new(),
+        verifier_facts: serde_json::Value::Null,
     }
 }
 
@@ -277,6 +278,7 @@ fn time_caveat_observes_verifier_supplied_now() {
         tool: "http.post".into(),
         args: serde_json::Value::Null,
         env: HashMap::new(),
+        verifier_facts: serde_json::Value::Null,
     };
 
     let receipt = verifier()
@@ -316,5 +318,50 @@ fn timestamp_field_is_recent() {
         receipt.timestamp_ms >= before && receipt.timestamp_ms <= after,
         "receipt timestamp {} not in [{before}, {after}]",
         receipt.timestamp_ms,
+    );
+}
+
+// ───────────────────────── verifier.<field>: fail closed (round 14) ─────────────────────────
+//
+// A caveat that reads a harness fact the harness never supplied must deny
+// through the full pipeline, not only error inside `evaluate`. And an `||`
+// must not let a sibling clause turn the missing fact into an allow.
+
+#[test]
+fn verifier_caveat_with_no_facts_is_denied_end_to_end() {
+    let cap = issuer()
+        .issue("llm.call")
+        .caveat("verifier.tokens_used <= 8192")
+        .build();
+    // ctx_with leaves verifier_facts as Null: the harness forgot to set it.
+    let ctx = ctx_with("agent:planner", "llm.call", serde_json::json!({}));
+    let receipt = verifier()
+        .verify_with_context(&cap, &ctx, &auditor())
+        .expect("chain valid; a missing fact is a denial outcome, not a chain error");
+    assert!(
+        matches!(receipt.outcome, Outcome::Denied { .. }),
+        "missing verifier fact must deny, got {:?}",
+        receipt.outcome
+    );
+}
+
+#[test]
+fn missing_verifier_fact_cannot_be_rescued_by_an_or_clause() {
+    let cap = issuer()
+        .issue("llm.call")
+        .caveat("verifier.tokens_used <= 8192 || arg.amount <= 50")
+        .build();
+    let ctx = ctx_with(
+        "agent:planner",
+        "llm.call",
+        serde_json::json!({ "amount": 1 }),
+    );
+    let receipt = verifier()
+        .verify_with_context(&cap, &ctx, &auditor())
+        .expect("chain valid");
+    assert!(
+        matches!(receipt.outcome, Outcome::Denied { .. }),
+        "an agent-satisfiable `||` sibling must not rescue a missing harness fact, got {:?}",
+        receipt.outcome
     );
 }

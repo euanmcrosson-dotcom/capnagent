@@ -126,6 +126,7 @@ the structural claim; blue-first dominates here.
 | 11 | Indirect injection cascade via tool response (runtime sibling of round 01) | OWASP LLM01, CWE-441 | CLOSED 2026-05-03 | 2026-11-03 | chain ✓ caveat ✗ (on follow-on call) |
 | 12 | Capability re-issuance after denial (operator runbook, not structural) | n/a — operator-policy round | CLOSED 2026-05-03 | 2026-11-03 | contract-shape round; gates not the framing |
 | 13 | Sub-agent / delegated-capability scope drift     | OWASP A01, CWE-269, CWE-285 | CLOSED 2026-05-03   | 2026-11-03     | chain ✓ caveat ✗ (over-broad call); chain ✗ (forge-broader fabrication) |
+| 14 | Resource-budget caveat (`verifier.<field>` DSL extension) | OWASP A04, CWE-400, CWE-799 | CLOSED 2026-04-30 (Run 1; v0.6 introduces the DSL extension) | 2026-10-30 | chain ✓ caveat ✗ (verifier-fact threshold) |
 
 (Status enum: `OPEN`, `PARTIAL`, `CLOSED — date`. Gates symbols:
 `✓` gate checked + passed; `✗` gate checked + denied (this is

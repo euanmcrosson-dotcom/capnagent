@@ -739,6 +739,12 @@ struct CtxIn {
     tool: String,
     args: serde_json::Value,
     env: Option<std::collections::HashMap<String, String>>,
+    /// Verifier-only facts. Mirrors `Context::verifier_facts`: populated by
+    /// the operator's harness, never the agent. The DSL reads fields under
+    /// this object as `verifier.<key>`. `#[serde(default)]` keeps it optional
+    /// so pre-v0.6 callers that never send the key still parse (as `Null`).
+    #[serde(default)]
+    verifier_facts: serde_json::Value,
 }
 
 fn ctx_in_to_core(parsed: CtxIn) -> Result<core::Context, JsError> {
@@ -755,6 +761,7 @@ fn ctx_in_to_core(parsed: CtxIn) -> Result<core::Context, JsError> {
         tool: parsed.tool,
         args: parsed.args,
         env: parsed.env.unwrap_or_default(),
+        verifier_facts: parsed.verifier_facts,
     })
 }
 

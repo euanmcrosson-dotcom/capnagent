@@ -392,6 +392,11 @@ struct CtxIn {
     tool: String,
     args: serde_json::Value,
     env: Option<std::collections::HashMap<String, String>>,
+    /// Verifier-only facts (`verifier.<field>` in the DSL), supplied by the
+    /// operator, never the agent. Optional: absent means `Null`, and any
+    /// `verifier.*` caveat then fails closed.
+    #[serde(default)]
+    verifier_facts: serde_json::Value,
 }
 
 fn ctx_in_to_core(parsed: CtxIn) -> capnagent_core::Context {
@@ -406,6 +411,7 @@ fn ctx_in_to_core(parsed: CtxIn) -> capnagent_core::Context {
         tool: parsed.tool,
         args: parsed.args,
         env: parsed.env.unwrap_or_default(),
+        verifier_facts: parsed.verifier_facts,
     }
 }
 
