@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-31
+
 ### Security — dependency advisories (Dec 2026)
 
 - `serde_json` `=1.0.140` → `=1.0.158` (RUSTSEC-2026-0649, -0650, -0659). The

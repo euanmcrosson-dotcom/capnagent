@@ -1,6 +1,6 @@
 {
   "name": "@capnagent/mcp",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "MCP-client adapter for capnagent: gates every tools/call with a capability, audits every decision.",
   "license": "Apache-2.0",
   "type": "module",
