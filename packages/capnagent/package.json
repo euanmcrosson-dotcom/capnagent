@@ -1,6 +1,6 @@
 {
   "name": "@capnagent/core",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Idiomatic TypeScript wrapper around the capnagent WASM artifact: capabilities, verification, and audit receipts for AI agent tool calls.",
   "license": "Apache-2.0",
   "type": "module",
